@@ -1,1 +1,35 @@
 For information about my choices and project outline, please refer to the Tick-Sighting-API Documentation pdf.
+
+# if running on windows, ideally use WSL
+1. open wsl terminal
+2. navigate to the folder you have installed the repository in
+3. continue like normal
+
+# create virtual environment
+# for windows
+python -m venv venv
+venv/bin/activate
+# for mac/linux
+python3 -m venv venv
+source venv/bin/activate
+
+# inside ve install python dependancies
+pip install -r requirements.txt
+
+# start PostreSQL with Docker
+docker compose up -d
+
+# ingest example data
+python -m data_pipeline.ingest
+
+# run FastAPI Server
+uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+
+# test API on: 
+https://localhost:8000/docs
+
+# stop database
+docker compose down
+
+# to access the database directly and run sql
+docker exec -it tickdb psql -U postgres -d ticks
